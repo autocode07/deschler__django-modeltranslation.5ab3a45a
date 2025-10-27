@@ -401,15 +401,10 @@ class TabbedDjangoJqueryTranslationAdmin(TranslationAdmin):
     """
 
     class Media:
-        js = (
-            'admin/js/jquery.init.js',
-            'modeltranslation/js/force_jquery.js',
+        js = ('admin/js/jquery.init.js', 'modeltranslation/js/force_jquery.js',
             mt_settings.JQUERY_UI_URL,
-            'modeltranslation/js/tabbed_translation_fields.js',
-        )
-        css = {
-            'all': ('modeltranslation/css/tabbed_translation_fields.css',),
-        }
+            'modeltranslation/js/tabbed_translation_fields.js')
+        css = {'all': ('modeltranslation/css/tabbed_translation_fields.css',)}
 
 
 class TabbedExternalJqueryTranslationAdmin(TranslationAdmin):
