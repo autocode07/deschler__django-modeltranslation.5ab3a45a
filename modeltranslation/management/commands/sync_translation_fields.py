@@ -122,8 +122,8 @@ class Command(BaseCommand):
         """
         Gets table fields from schema.
         """
-        db_table_desc = self.introspection.get_table_description(self.cursor, db_table)
-        return [t[0] for t in db_table_desc]
+        table_description = self.introspection.get_table_description(self.cursor, db_table)
+        return [row[0] for row in table_description]
 
     def get_missing_languages(self, field_name, db_table):
         """

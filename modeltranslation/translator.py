@@ -114,9 +114,8 @@ class TranslationOptions(metaclass=FieldsAggregationMetaClass):
         """
         Update with options from a superclass.
         """
-        if other.model._meta.abstract:
-            self.local_fields.update(other.local_fields)
-        self.fields.update(other.fields)
+        """TODO: Implement this function"""
+        pass
 
     def add_translation_field(self, field, translation_field):
         """
