@@ -404,20 +404,21 @@ class LanguageCacheSingleObjectDescriptor(object):
     """
     A Mixin for RelatedObjectDescriptors which use current language in cache lookups.
     """
-
-    accessor = None  # needs to be set on instance
+    accessor = None
 
     @property
     def cache_name(self):
         """
         Used in django 1.x
         """
-        lang = get_language()
-        cache = build_localized_fieldname(self.accessor, lang)
-        return "_%s_cache" % cache
+        if self.accessor:
+            return '%s_%s' % (self.accessor.cache_name, get_language())
+        return None
 
     def get_cache_name(self):
         """
         Used in django > 2.x
         """
-        return build_localized_fieldname(self.accessor, get_language())
+        if self.accessor:
+            return '%s_%s' % (self.accessor.get_cache_name(), get_language())
+        return None
